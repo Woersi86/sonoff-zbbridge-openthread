@@ -1,0 +1,19 @@
+# Never publish generated firmware, bootloader images, SDKs or private dumps
+*.hex
+*.gbl
+*.bin
+*.elf
+*.map
+*.log
+artifacts/
+_build/
+.build/
+backup/
+backups/
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+__pycache__/
+.DS_Store
