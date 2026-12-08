@@ -5,7 +5,7 @@
 - [x] Record Moxnatiy bootloader project commit `b6d422799eb928083c8dedf1d247dcdb3823fb31`.
 - [x] Identify three RCP SDK patches as upstream-tracked files.
 - [x] Document one successful Matter-over-Thread pairing and sensor OTA update.
-- [ ] Copy the **exact working** board-specific manifest to a standalone `manifests/` directory; verify it against the real build host.
+- [x] Copy the **exact working** board-specific manifest to `manifests/zbbridge_openthread_rcp.yaml`, preserving the text exported from the original build host. A clean rebuild remains outstanding.
 - [ ] Confirm precise OTBR/Tasmota settings and safe command examples from the running system.
 - [ ] Audit all example logs and screenshots for private data and device/network secrets.
 - [ ] Validate an end-to-end build from a clean checkout with a pinned Docker image digest.

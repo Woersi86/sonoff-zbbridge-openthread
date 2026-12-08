@@ -56,7 +56,7 @@ Home Assistant / OTBR
 
 The project is intentionally designed to **avoid redistributing third-party SDK files or firmware binaries**. The build uses the upstream Nabu Casa builder and a board-specific manifest maintained separately.
 
-See [Building](BUILD.md). **Before publishing, the exact locally tested manifest must still be copied from the build host and reviewed.** This draft does not contain that file.
+See [Building](BUILD.md) and the [board-specific OpenThread RCP manifest](manifests/zbbridge_openthread_rcp.yaml). The manifest was copied verbatim from the original build-host export. A clean rebuild using the documented steps, Docker image digest verification and independent flashing review are **still pending**.
 
 ## Setting up Tasmota and OTBR
 

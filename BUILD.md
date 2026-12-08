@@ -23,15 +23,26 @@ The tested manifest refers to these files already versioned in the upstream Nabu
 
 They must **not** be presented as independently authored patches by this project.
 
-## Draft build commands (not independently re-run for this package)
+## Rebuilding from the documented sources
+
+The **exact manifest text exported from the working build host** is included in this repository at [`manifests/zbbridge_openthread_rcp.yaml`](manifests/zbbridge_openthread_rcp.yaml). It is copied verbatim, not reconstructed from screenshots. You need Docker and Git; while this repository is private, cloning it also requires GitHub read access.
+
+The following Linux commands reflect the documented builder invocation. **They have not yet been independently verified by a clean rebuild from a fresh checkout.** Do not treat generated images as tested or safe to flash merely because the build completes.
 
 ```bash
+# Run from a directory where you want both repositories checked out.
+git clone https://github.com/Woersi86/sonoff-zbbridge-openthread.git
 git clone https://github.com/NabuCasa/silabs-firmware-builder.git
-cd silabs-firmware-builder
-git checkout b5b4abc5f688a9fc9e2ada6a2550add72fc0c235
+git -C silabs-firmware-builder checkout b5b4abc5f688a9fc9e2ada6a2550add72fc0c235
 
-# TODO: Copy and review the original board-specific manifest into:
-# manifests/custom/zbbridge_openthread_rcp.yaml
+mkdir -p silabs-firmware-builder/manifests/custom
+cp sonoff-zbbridge-openthread/manifests/zbbridge_openthread_rcp.yaml \
+   silabs-firmware-builder/manifests/custom/zbbridge_openthread_rcp.yaml
+
+cd silabs-firmware-builder
+# Check that the copied manifest exactly matches the source file.
+cmp ../sonoff-zbbridge-openthread/manifests/zbbridge_openthread_rcp.yaml \
+    manifests/custom/zbbridge_openthread_rcp.yaml
 
 mkdir -p artifacts
 docker run --rm \
@@ -40,6 +51,8 @@ docker run --rm \
   --manifest manifests/custom/zbbridge_openthread_rcp.yaml \
   --output hex --output gbl --output-dir artifacts --no-clean-build-dir
 ```
+
+The manifest references three SDK patches already provided by the pinned Nabu Casa builder. This project does not redistribute those patches or any SDK, bootloader or compiled firmware. The Docker image still requires digest pinning, and the complete build and flash procedure must be validated before public release.
 
 **Build-image reproducibility still needs checking:** the Docker image should be pinned to the exact digest used during the successful build, not only its mutable tag.
 
