@@ -31,7 +31,7 @@ The ESP8266 runs Tasmota and forwards the EFR32MG21's UART over TCP; the EFR32MG
 - **Known limitation:** Occasional `radio tx timeout` / `RCP failure detected` messages have occurred. Automatic RCP recovery was observed, but long-term stability is **not yet proven**.
 - These are observations from **one experimental installation**, not product certification or a general reliability guarantee.
 
-See [Known issues](docs/KNOWN_ISSUES.md) for limitations.
+See [Known issues](KNOWN_ISSUES.md) for limitations.
 
 ## Architecture
 
@@ -56,20 +56,20 @@ Home Assistant / OTBR
 
 The project is intentionally designed to **avoid redistributing third-party SDK files or firmware binaries**. The build uses the upstream Nabu Casa builder and a board-specific manifest maintained separately.
 
-See [Building](docs/BUILD.md). **Before publishing, the exact locally tested manifest must still be copied from the build host and reviewed.** This draft does not contain that file.
+See [Building](BUILD.md). **Before publishing, the exact locally tested manifest must still be copied from the build host and reviewed.** This draft does not contain that file.
 
 ## Setting up Tasmota and OTBR
 
-See [Configuration notes](docs/CONFIGURATION.md). In particular, keep the production Zigbee network separate from this experimental Thread radio.
+See [Configuration notes](CONFIGURATION.md). In particular, keep the production Zigbee network separate from this experimental Thread radio.
 
 ## Flashing and safety
 
-See [Flashing and recovery notes](docs/FLASHING.md). The SWD security-erase and first-flash procedure needs a separately validated, reproducible guide before a public release.
+See [Flashing and recovery notes](FLASHING.md). The SWD security-erase and first-flash procedure needs a separately validated, reproducible guide before a public release.
 
 ## Third-party licenses and attribution
 
-See [Third-party notices](docs/THIRD_PARTY.md). No Silicon Labs SDK, bootloader HEX/GBL image, Tasmota firmware binary, private flash dump, or third-party patch is included in this draft.
+See [Third-party notices](THIRD_PARTY.md). No Silicon Labs SDK, bootloader HEX/GBL image, Tasmota firmware binary, private flash dump, or third-party patch is included in this draft.
 
 ## Release status
 
-**Documentation draft only — not ready for a public release.** See [Release checklist](docs/RELEASE_CHECKLIST.md).
+**Documentation draft only — not ready for a public release.** See [Release checklist](RELEASE_CHECKLIST.md).
