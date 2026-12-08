@@ -22,9 +22,15 @@ This is a technical inventory, **not legal advice**. Third-party license obligat
 - Copies of Nabu Casa SDK patch files
 - Private flash dumps, Thread credentials, Matter credentials or LAN-specific logs
 
+## License for this repository's original materials
+
+Copyright 2026 **Woersi86**, to the extent rights are held. Except where otherwise noted, the original project documentation and custom board-specific manifest are offered under the [Apache License, Version 2.0](LICENSE). Contributions are welcomed under the same license unless stated otherwise.
+
+This license does **not** change the licenses of linked or referenced upstream repositories. It does not imply permission to redistribute the Silicon Labs SDK, third-party patches, prebuilt Gecko Bootloader images, or compiled third-party firmware.
+
 ## Outstanding legal questions
 
 1. Does the exact Silicon Labs SDK component set permit redistribution of this compiled RCP build to arbitrary GitHub users? Check the applicable SDK version's license and any third-party notices.
 2. May the prebuilt Moxnatiy bootloader image be redistributed by us? Absent a clear grant, **link to upstream only**.
-3. What project license should cover *original* documentation and board-specific manifest? Decide with the author; do not apply it to third-party code or compiled binaries by implication.
+3. For any future contributed or copied material, verify its provenance and compatible permissions before inclusion; do not assume Apache-2.0 grants rights to third-party content.
 4. Recheck all license texts before any later binary release.

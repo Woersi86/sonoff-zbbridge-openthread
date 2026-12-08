@@ -2,6 +2,8 @@
 
 **Unofficial community experiment. Not affiliated with Sonoff, Silicon Labs, Nabu Casa, or Home Assistant.**
 
+> **Public experimental preview — community feedback wanted.** A working prototype and its exact board-specific build manifest are documented here. This is **not** a validated end-to-end flashing tutorial, a supported migration path, or a recommendation to erase a production device. No precompiled firmware or third-party bootloader images are distributed.
+
 This project documents converting the **original, square Sonoff ZBBridge (SM-011)** from a Zigbee bridge into an **OpenThread Radio Co-Processor (RCP)** for Home Assistant's OpenThread Border Router (OTBR).
 
 The ESP8266 runs Tasmota and forwards the EFR32MG21's UART over TCP; the EFR32MG21 runs an OpenThread RCP firmware built using Nabu Casa's firmware builder and Silicon Labs Simplicity SDK. The radio remains an RCP: the Border Router logic runs in Home Assistant, not inside the ZBBridge.
@@ -70,6 +72,22 @@ See [Flashing and recovery notes](FLASHING.md). The SWD security-erase and first
 
 See [Third-party notices](THIRD_PARTY.md). No Silicon Labs SDK, bootloader HEX/GBL image, Tasmota firmware binary, private flash dump, or third-party patch is included in this draft.
 
+## How to contribute
+
+Community feedback is welcome. Please [open an issue](https://github.com/Woersi86/sonoff-zbbridge-openthread/issues/new) or propose a pull request, especially on:
+
+- **RCP stability:** investigate sporadic `radio tx timeout` / `RCP failure detected` messages, possible UART/TCP timing issues, and recovery behavior. See [Known issues](KNOWN_ISSUES.md).
+- **Build reproducibility:** independently rebuild the RCP using the pinned upstream commit, our [manifest](manifests/zbbridge_openthread_rcp.yaml), and a recorded Docker image digest. See [Building](BUILD.md).
+- **Flashing and hardware review:** independently check the SM-011 hardware assumptions, SWD wiring, bootloader/application memory layout, erase implications, and a safe recovery strategy. See [Flashing notes](FLASHING.md).
+
+When reporting a problem, include the hardware revision, relevant software versions, exact reproduction steps, and short **redacted** logs. Do not include private IP addresses, serial numbers, Thread datasets/keys, Matter credentials, access tokens, or unreviewed firmware dumps. Describe results separately as *observed*, *hypothesized*, or *not yet tested*. Technical corrections and independent validation are especially welcome.
+
+## License and attribution
+
+Copyright 2026 **Woersi86** for original materials to the extent rights are held. Except where otherwise noted, original project documentation and the board-specific manifest in this repository are offered under the [Apache License 2.0](LICENSE). **Third-party software and firmware are not relicensed**; see [Third-party notices](THIRD_PARTY.md). Their own license terms and permissions continue to apply.
+
+Project documentation was prepared with AI assistance. The reported hardware setup and functional observations came from a real installation; the full build/flash instructions have **not** been independently reproduced end-to-end.
+
 ## Release status
 
-**Documentation draft only — not ready for a public release.** See [Release checklist](RELEASE_CHECKLIST.md).
+**Public experimental preview — feedback welcome.** One installation has demonstrated Matter-over-Thread pairing and an OTA update, but long-term reliability and independent reproducibility remain unverified. No compiled firmware or bootloader images are provided. See the [release checklist](RELEASE_CHECKLIST.md).

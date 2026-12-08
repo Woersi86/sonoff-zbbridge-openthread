@@ -52,7 +52,7 @@ docker run --rm \
   --output hex --output gbl --output-dir artifacts --no-clean-build-dir
 ```
 
-The manifest references three SDK patches already provided by the pinned Nabu Casa builder. This project does not redistribute those patches or any SDK, bootloader or compiled firmware. The Docker image still requires digest pinning, and the complete build and flash procedure must be validated before public release.
+The manifest references three SDK patches already provided by the pinned Nabu Casa builder. This project does not redistribute those patches or any SDK, bootloader or compiled firmware. The Docker image still requires digest pinning, and the complete build and flash procedure must be independently validated before treating this repository as a reproducible installation guide or providing precompiled firmware.
 
 **Build-image reproducibility still needs checking:** the Docker image should be pinned to the exact digest used during the successful build, not only its mutable tag.
 

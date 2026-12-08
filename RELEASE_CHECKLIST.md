@@ -11,7 +11,7 @@
 - [ ] Validate an end-to-end build from a clean checkout with a pinned Docker image digest.
 - [ ] Independently verify the full SWD flashing and recovery procedure; explicitly identify irreversible steps.
 - [ ] Confirm third-party license obligations for each distributed component.
-- [ ] Choose a license for the author's own work and add appropriate `LICENSE` file.
+- [x] Add an Apache-2.0 `LICENSE` for original project documentation and the board-specific manifest, without relicensing third-party software.
 - [ ] Decide whether author and contact details are to be public.
-- [ ] Keep all third-party firmware binaries out of the first release unless redistribution rights are established.
-- [ ] Perform a final peer review before making a GitHub repository public.
+- [x] Keep all third-party firmware binaries out of the initial public experimental preview; revisit only after redistribution rights have been checked.
+- [ ] Obtain an independent peer review of flashing safety and clean build reproducibility before claiming a validated end-to-end installation release; the public experimental preview is deliberately earlier.
